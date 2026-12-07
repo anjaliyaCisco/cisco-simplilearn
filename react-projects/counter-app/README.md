@@ -1,19 +1,44 @@
-# React + Vite
+# Counter App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB) ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
 
-Currently, two official plugins are available:
+A small React exercise covering state, props, and controlled forms. The home page is a counter, and a navigation bar switches between Login, Sign up, and Contact pages. Part of [React Projects](../README.md).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Counter with Increment, Decrement, and Reset buttons. The count is kept in `App.jsx` and passed to the `Home` component as props.
+- Page switching with a `page` state value instead of a router.
+- Login form that checks the email format and requires a password. The submit button stays disabled until the form is valid.
+- Sign up form that requires a name, a valid email, and a password of at least 8 characters.
+- Contact form with name, email, and message fields.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Project structure
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+```text
+counter-app/
+├── src/
+│   ├── assets/
+│   │   └── components/
+│   │       ├── Home.jsx      # Counter display and buttons
+│   │       ├── Login.jsx     # Login form with validation
+│   │       ├── Signup.jsx    # Sign up form with validation
+│   │       └── Contact.jsx   # Contact form
+│   ├── App.jsx               # Counter state and page navigation
+│   └── main.jsx
+├── package.json
+└── vite.config.js            # React plugin with the React Compiler enabled
+```
 
-## Expanding the ESLint configuration
+## Getting started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+cd react-projects/counter-app
+npm install
+npm run dev
+```
+
+Other scripts: `npm run build`, `npm run preview`, and `npm run lint`.
+
+## Notes and limitations
+
+- The forms are front-end only. Login and Sign up validate input but do not send it anywhere, and the Contact form has no submit handler.
