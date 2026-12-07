@@ -1,4 +1,6 @@
 .venv/
+node_modules/
+__pycache__/
 NetPulse/netpulse.db
 NetPulse/logs/
 NetPulse/.pytest_cache/
